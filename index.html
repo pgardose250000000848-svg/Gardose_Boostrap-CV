@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+    <link href="https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.css" rel="stylesheet">
+    
+    <title>Gardose Tech Academy | Davao City</title>
+    
+    <style>
+      :root {
+          --primary-color: #4e54c8;
+          --secondary-color: #8f94fb;
+      }
+
+      body {
+          font-family: 'Open Sans', sans-serif;
+          color: #333;
+          line-height: 1.6;
+      }
+
+      h1, h2, h3, h4, h5 {
+          font-family: 'Montserrat', sans-serif;
+          font-weight: 700;
+      }
+
+      .navbar {
+          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      }
+
+      .hero-section {
+          background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+          padding-top: 80px; 
+      }
+
+      .card {
+          border: none;
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+          border-radius: 12px;
+      }
+      .card:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      }
+
+      #map {
+        width: 100%;
+        height: 100%;
+        min-height: 350px;
+        border-radius: 12px;
+        border: 5px solid #fff;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      }
+
+      .instructor-img {
+          width: 120px;
+          height: 120px;
+          border-radius: 50%;
+          object-fit: cover;
+          border: 4px solid var(--secondary-color);
+      }
+      
+      .accordion-button:not(.collapsed) {
+          color: var(--primary-color);
+          background-color: #f0f1ff;
+      }
+    </style>
+  </head>
+  <body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3 fixed-top">
+      <div class="container">
+        <a class="navbar-brand text-uppercase" href="#">
+            <span class="text-warning">Gardose</span> Academy
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navmenu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#curriculum">Curriculum</a></li>
+            <li class="nav-item"><a class="nav-link" href="#instructors">Instructors</a></li>
+            <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+            <li class="nav-item ms-lg-3">
+                <a class="nav-link btn btn-primary text-white px-3" href="#contact">Apply Now</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero-section text-light p-5 text-center text-sm-start">
+      <div class="container">
+        <div class="d-sm-flex align-items-center justify-content-between">
+          <div class="pe-md-5">
+            <h1 class="display-4">Master <span class="text-warning">Full-Stack</span> Web Development</h1>
+            <p class="lead my-4">
+              From absolute beginner to hired professional. Join the #1 rated coding bootcamp in Davao City. We teach HTML, CSS, JavaScript, React, and Node.js in a real-world agile environment.
+            </p>
+            <button class="btn btn-light btn-lg text-primary fw-bold" data-bs-toggle="modal" data-bs-target="#enroll">
+                View Syllabus
+            </button>
+          </div>
+          <img class="img-fluid w-50 d-none d-sm-block" src="showcase.svg" alt="coding illustration">
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-dark text-light p-5">
+      <div class="container">
+        <div class="d-md-flex justify-content-between align-items-center">
+          <h3 class="mb-3 mb-md-0">Get the Free 10-Day Prep Course</h3>
+          <div class="input-group news-input w-50">
+            <input type="text" class="form-control" placeholder="Enter your email" />
+            <button class="btn btn-primary btn-lg" type="button">Start Free</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="p-5 bg-light" id="curriculum">
+      <div class="container">
+        <h2 class="text-center mb-5">Our 12-Week Curriculum</h2>
+        <div class="row text-center g-4">
+          <div class="col-md-4">
+            <div class="card bg-dark text-light h-100">
+              <div class="card-body text-center p-4">
+                <div class="h1 mb-3 text-warning">
+                  <i class="bi bi-file-earmark-code"></i>
+                </div>
+                <h3 class="card-title mb-3">Foundations</h3>
+                <p class="card-text text-white-50">
+                  Weeks 1-4. Master the building blocks of the web.
+                </p>
+                <ul class="list-unstyled text-start ps-4">
+                    <li><i class="bi bi-check text-warning"></i> HTML5 Semantic Structure</li>
+                    <li><i class="bi bi-check text-warning"></i> CSS Grid & Flexbox</li>
+                    <li><i class="bi bi-check text-warning"></i> Git Version Control</li>
+                    <li><i class="bi bi-check text-warning"></i> Responsive Design</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card bg-secondary text-light h-100">
+              <div class="card-body text-center p-4">
+                <div class="h1 mb-3 text-light">
+                  <i class="bi bi-braces"></i>
+                </div>
+                <h3 class="card-title mb-3">JavaScript Core</h3>
+                <p class="card-text text-light">
+                  Weeks 5-8. Learn actual programming logic and DOM manipulation.
+                </p>
+                <ul class="list-unstyled text-start ps-4">
+                    <li><i class="bi bi-check"></i> ES6+ Syntax</li>
+                    <li><i class="bi bi-check"></i> Async/Await & Fetch API</li>
+                    <li><i class="bi bi-check"></i> Object Oriented Programming</li>
+                    <li><i class="bi bi-check"></i> Algorithms & Data Structures</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card bg-dark text-light h-100">
+              <div class="card-body text-center p-4">
+                <div class="h1 mb-3 text-warning">
+                  <i class="bi bi-layers-fill"></i>
+                </div>
+                <h3 class="card-title mb-3">Frameworks & Backend</h3>
+                <p class="card-text text-white-50">
+                  Weeks 9-12. Build full-scale applications and APIs.
+                </p>
+                <ul class="list-unstyled text-start ps-4">
+                    <li><i class="bi bi-check text-warning"></i> React.js & Hooks</li>
+                    <li><i class="bi bi-check text-warning"></i> Node.js & Express</li>
+                    <li><i class="bi bi-check text-warning"></i> MongoDB & SQL</li>
+                    <li><i class="bi bi-check text-warning"></i> Deployment (AWS/Heroku)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="instructors" class="p-5 bg-primary">
+        <div class="container">
+            <h2 class="text-center text-white mb-4">Meet The Instructors</h2>
+            <p class="lead text-center text-white mb-5">
+                Our instructors have worked at top tech companies.
+            </p>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card bg-light">
+                        <div class="card-body text-center">
+                            <img src="https://randomuser.me/api/portraits/men/11.jpg" class="instructor-img mb-3" alt="">
+                            <h3 class="card-title mb-3">John Doe</h3>
+                            <p class="card-text">Ex-Google Engineer with 10 years of React experience.</p>
+                            <a href="#"><i class="bi bi-twitter text-dark mx-1"></i></a>
+                            <a href="#"><i class="bi bi-linkedin text-dark mx-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card bg-light">
+                        <div class="card-body text-center">
+                            <img src="https://randomuser.me/api/portraits/women/11.jpg" class="instructor-img mb-3" alt="">
+                            <h3 class="card-title mb-3">Jane Smith</h3>
+                            <p class="card-text">UI/UX Specialist and master of responsive CSS architecture.</p>
+                            <a href="#"><i class="bi bi-twitter text-dark mx-1"></i></a>
+                            <a href="#"><i class="bi bi-linkedin text-dark mx-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card bg-light">
+                        <div class="card-body text-center">
+                            <img src="https://randomuser.me/api/portraits/men/12.jpg" class="instructor-img mb-3" alt="">
+                            <h3 class="card-title mb-3">Steve Smith</h3>
+                            <p class="card-text">Backend wizard specializing in Python, Node, and database scaling.</p>
+                            <a href="#"><i class="bi bi-twitter text-dark mx-1"></i></a>
+                            <a href="#"><i class="bi bi-linkedin text-dark mx-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card bg-light">
+                        <div class="card-body text-center">
+                            <img src="https://randomuser.me/api/portraits/women/12.jpg" class="instructor-img mb-3" alt="">
+                            <h3 class="card-title mb-3">Sara Wilson</h3>
+                            <p class="card-text">Career Coach who helps you land your first high-paying job.</p>
+                            <a href="#"><i class="bi bi-twitter text-dark mx-1"></i></a>
+                            <a href="#"><i class="bi bi-linkedin text-dark mx-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="p-5">
+        <div class="container">
+            <h2 class="text-center mb-4">Frequently Asked Questions</h2>
+            <div class="accordion accordion-flush" id="questions">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#question-one">
+                            Do I need a computer science degree?
+                        </button>
+                    </h2>
+                    <div id="question-one" class="accordion-collapse collapse" data-bs-parent="#questions">
+                        <div class="accordion-body">
+                            No! Most of our students come from non-technical backgrounds. We teach you everything you need to know from scratch.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#question-two">
+                            How much does the bootcamp cost?
+                        </button>
+                    </h2>
+                    <div id="question-two" class="accordion-collapse collapse" data-bs-parent="#questions">
+                        <div class="accordion-body">
+                            The full tuition is 50,000 PHP. We offer flexible installment plans and an Income Share Agreement where you only pay once you get hired.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#question-three">
+                            Is this course beginner friendly?
+                        </button>
+                    </h2>
+                    <div id="question-three" class="accordion-collapse collapse" data-bs-parent="#questions">
+                        <div class="accordion-body">
+                            Absolutely. We start with the very basics of how the internet works and build up complexity gradually.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="p-5" id="contact">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md">
+            <h2 class="text-center mb-4">Contact Info</h2>
+            <ul class="list-group list-group-flush lead">
+              <li class="list-group-item">
+                <span class="fw-bold">Main Location:</span> JP Laurel Ave, Davao City, Philippines
+              </li>
+              <li class="list-group-item">
+                <span class="fw-bold">Enrollment Phone:</span> (082) 555-5555
+              </li>
+              <li class="list-group-item">
+                <span class="fw-bold">Student Email:</span>
+                students@gardose.test
+              </li>
+              <li class="list-group-item">
+                <span class="fw-bold">Business Inquiries:</span>
+                admin@gardose.test
+              </li>
+            </ul>
+          </div>
+          <div class="col-md">
+            <div id="map"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="p-5 bg-dark text-white text-center position-relative">
+      <div class="container">
+        <p class="lead">Copyright &copy; 2025 Gardose Academy</p>
+        <p class="small">Designed for the future of Davao Tech</p>
+        <a href="#" class="position-absolute bottom-0 end-0 p-5">
+          <i class="bi bi-arrow-up-circle h1 text-warning"></i>
+        </a>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.js"></script>
+
+    <script>
+      mapboxgl.accessToken = 'pk.eyJ1IjoiYnRyYXZlcnN5IiwiYSI6ImNrbmh0dXF1NzBtbnMyb3MzcTBpaG10eXcifQ.h5ZyYCglnMdOLAGGiL1Auw';
+      
+      var map = new mapboxgl.Map({
+        container: 'map',
+        style: 'mapbox://styles/mapbox/streets-v11',
+        center: [125.6078, 7.0707], 
+        zoom: 12,
+      });
+
+      new mapboxgl.Marker()
+        .setLngLat([125.6078, 7.0707])
+        .addTo(map);
+    </script>
+  </body>
+</html>
